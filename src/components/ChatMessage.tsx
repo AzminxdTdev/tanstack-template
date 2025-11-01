@@ -80,6 +80,17 @@ export const ChatMessage = ({ message, isStreaming = false }: ChatMessageProps) 
                 </code>
               )
             },
+            img({ node, src, alt, ...props }) {
+              return (
+                <img
+                  src={src}
+                  alt={alt || 'Generated image'}
+                  className="rounded-lg my-4 max-w-full h-auto shadow-lg"
+                  loading="lazy"
+                  {...props}
+                />
+              )
+            },
           }}
         >
           {message.content}

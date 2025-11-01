@@ -343,9 +343,9 @@ function Home() {
             {/* Messages */}
             <div
               ref={messagesContainerRef}
-              className="flex-1 pb-24 overflow-y-auto messages-container"
+              className="flex-1 pb-32 overflow-y-auto messages-container"
             >
-              <div className="w-full max-w-3xl px-4 mx-auto">
+              <div className="w-full max-w-4xl px-6 mx-auto">
                 {[...messages, pendingMessage]
                   .filter((message): message is Message => message !== null)
                   .map((message) => (
