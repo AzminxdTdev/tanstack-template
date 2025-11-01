@@ -17,6 +17,8 @@ export function useAppState() {
   const currentConversationId = useStore(store, s => selectors.getCurrentConversationId(s));
   const prompts = useStore(store, s => selectors.getPrompts(s));
   const isBannerVisible = useStore(store, s => selectors.getIsBannerVisible(s));
+  const theme = useStore(store, s => selectors.getTheme(s));
+  const language = useStore(store, s => selectors.getLanguage(s));
 
   return {
     conversations,
@@ -24,6 +26,8 @@ export function useAppState() {
     isLoading,
     prompts,
     isBannerVisible,
+    theme,
+    language,
 
     // Actions
     setCurrentConversationId: actions.setCurrentConversationId,
@@ -36,6 +40,9 @@ export function useAppState() {
     createPrompt: actions.createPrompt,
     deletePrompt: actions.deletePrompt,
     setPromptActive: actions.setPromptActive,
+    setTheme: actions.setTheme,
+    setLanguage: actions.setLanguage,
+    clearAllData: actions.clearAllData,
 
     // Selectors
     getCurrentConversation: selectors.getCurrentConversation,
