@@ -22,6 +22,21 @@ export interface State {
   currentConversationId: string | null
   isLoading: boolean
   isBannerVisible: boolean
+  theme: 'dark' | 'light' | 'blue'
+  language: string
+}
+
+// Load from localStorage
+const loadFromLocalStorage = (): Partial<State> => {
+  try {
+    const saved = localStorage.getItem('xedor-state')
+    if (saved) {
+      return JSON.parse(saved)
+    }
+  } catch (error) {
+    console.error('Failed to load from localStorage:', error)
+  }
+  return {}
 }
 
 const initialState: State = {
@@ -29,10 +44,31 @@ const initialState: State = {
   conversations: [],
   currentConversationId: null,
   isLoading: false,
-  isBannerVisible: true
+  isBannerVisible: true,
+  theme: 'dark',
+  language: 'en',
+  ...loadFromLocalStorage()
 }
 
 export const store = new Store<State>(initialState)
+
+// Save to localStorage on state change
+store.subscribe(() => {
+  try {
+    const state = store.state
+    const toSave = {
+      prompts: state.prompts,
+      conversations: state.conversations,
+      currentConversationId: state.currentConversationId,
+      isBannerVisible: state.isBannerVisible,
+      theme: state.theme,
+      language: state.language
+    }
+    localStorage.setItem('xedor-state', JSON.stringify(toSave))
+  } catch (error) {
+    console.error('Failed to save to localStorage:', error)
+  }
+})
 
 export const actions = {
   // Prompt actions
@@ -146,6 +182,27 @@ export const actions = {
 
   setBannerVisible: (isBannerVisible: boolean) => {
     store.setState(state => ({ ...state, isBannerVisible }))
+  },
+
+  setTheme: (theme: 'dark' | 'light' | 'blue') => {
+    store.setState(state => ({ ...state, theme }))
+  },
+
+  setLanguage: (language: string) => {
+    store.setState(state => ({ ...state, language }))
+  },
+
+  clearAllData: () => {
+    localStorage.removeItem('xedor-state')
+    store.setState({
+      prompts: [],
+      conversations: [],
+      currentConversationId: null,
+      isLoading: false,
+      isBannerVisible: true,
+      theme: 'dark',
+      language: 'en'
+    })
   }
 }
 
@@ -158,5 +215,7 @@ export const selectors = {
   getConversations: (state: State) => state.conversations,
   getCurrentConversationId: (state: State) => state.currentConversationId,
   getIsLoading: (state: State) => state.isLoading,
-  getIsBannerVisible: (state: State) => state.isBannerVisible
+  getIsBannerVisible: (state: State) => state.isBannerVisible,
+  getTheme: (state: State) => state.theme,
+  getLanguage: (state: State) => state.language
 } 

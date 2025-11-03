@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PlusCircle, Trash2 } from 'lucide-react'
+import { PlusCircle, Trash2, Moon, Sun, Monitor, Globe, Database } from 'lucide-react'
 import { useAppState } from '../store/hooks'
 
 interface SettingsDialogProps {
@@ -10,7 +10,7 @@ interface SettingsDialogProps {
 export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
   const [promptForm, setPromptForm] = useState({ name: '', content: '' })
   const [isAddingPrompt, setIsAddingPrompt] = useState(false)
-  const { prompts, createPrompt, deletePrompt, setPromptActive } = useAppState()
+  const { prompts, createPrompt, deletePrompt, setPromptActive, theme, setTheme, language, setLanguage, clearAllData } = useAppState()
 
   const handleAddPrompt = () => {
     if (!promptForm.name.trim() || !promptForm.content.trim()) return
@@ -46,6 +46,93 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
           </div>
           
           <div className="space-y-6">
+            {/* Theme Settings */}
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-white">
+                Theme
+              </label>
+              <div className="grid grid-cols-3 gap-3">
+                <button
+                  onClick={() => setTheme('dark')}
+                  className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-colors ${
+                    theme === 'dark'
+                      ? 'border-black bg-black/20 text-white'
+                      : 'border-gray-600 bg-gray-700/50 text-gray-300 hover:border-gray-500'
+                  }`}
+                >
+                  <Moon className="w-4 h-4" />
+                  Dark
+                </button>
+                <button
+                  onClick={() => setTheme('light')}
+                  className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-colors ${
+                    theme === 'light'
+                      ? 'border-black bg-black/20 text-white'
+                      : 'border-gray-600 bg-gray-700/50 text-gray-300 hover:border-gray-500'
+                  }`}
+                >
+                  <Sun className="w-4 h-4" />
+                  Light
+                </button>
+                <button
+                  onClick={() => setTheme('blue')}
+                  className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-colors ${
+                    theme === 'blue'
+                      ? 'border-black bg-black/20 text-white'
+                      : 'border-gray-600 bg-gray-700/50 text-gray-300 hover:border-gray-500'
+                  }`}
+                >
+                  <Monitor className="w-4 h-4" />
+                  Blue
+                </button>
+              </div>
+            </div>
+
+            {/* Language Settings */}
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-white">
+                <Globe className="inline w-4 h-4 mr-2" />
+                Language
+              </label>
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="w-full px-3 py-2 text-white bg-gray-700 border border-gray-600 rounded-lg focus:border-black focus:ring-1 focus:ring-black"
+              >
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="pt">Português</option>
+                <option value="zh">中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+              </select>
+            </div>
+
+            {/* Data Management */}
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-white">
+                <Database className="inline w-4 h-4 mr-2" />
+                Data Management
+              </label>
+              <button
+                onClick={() => {
+                  if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                    clearAllData()
+                    onClose()
+                  }
+                }}
+                className="w-full px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+              >
+                Clear All Data
+              </button>
+              <p className="text-xs text-gray-400">
+                This will remove all conversations, prompts, and settings from local storage.
+              </p>
+            </div>
+
             {/* Prompts Management */}
             <div className="space-y-2">
               <div className="flex items-center justify-between mb-4">
@@ -54,7 +141,7 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
                 </label>
                 <button
                   onClick={() => setIsAddingPrompt(true)}
-                  className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-white bg-black rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black"
                 >
                   <PlusCircle className="w-4 h-4" />
                   Add Prompt
@@ -68,13 +155,13 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
                     value={promptForm.name}
                     onChange={(e) => setPromptForm(prev => ({ ...prev, name: e.target.value }))}
                     placeholder="Prompt name..."
-                    className="w-full px-3 py-2 text-sm text-white bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                    className="w-full px-3 py-2 text-sm text-white bg-gray-700 border border-gray-600 rounded-lg focus:border-black focus:ring-1 focus:ring-black"
                   />
                   <textarea
                     value={promptForm.content}
                     onChange={(e) => setPromptForm(prev => ({ ...prev, content: e.target.value }))}
                     placeholder="Enter prompt content..."
-                    className="w-full h-32 px-3 py-2 text-sm text-white bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                    className="w-full h-32 px-3 py-2 text-sm text-white bg-gray-700 border border-gray-600 rounded-lg focus:border-black focus:ring-1 focus:ring-black"
                   />
                   <div className="flex justify-end gap-2">
                     <button
@@ -85,7 +172,7 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
                     </button>
                     <button
                       onClick={handleAddPrompt}
-                      className="px-3 py-1.5 text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                      className="px-3 py-1.5 text-sm font-medium text-white bg-black rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black"
                     >
                       Save Prompt
                     </button>
@@ -108,7 +195,7 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
                           checked={prompt.is_active}
                           onChange={() => setPromptActive(prompt.id, !prompt.is_active)}
                         />
-                        <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500"></div>
+                        <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-black"></div>
                       </label>
                       <button
                         onClick={() => deletePrompt(prompt.id)}
@@ -136,7 +223,7 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
             </button>
             <button
               onClick={handleClose}
-              className="px-4 py-2 text-sm font-medium text-white rounded-lg bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="px-4 py-2 text-sm font-medium text-white rounded-lg bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black"
             >
               Close
             </button>

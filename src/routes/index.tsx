@@ -25,7 +25,7 @@ function Home() {
     addMessage,
   } = useConversations()
   
-  const { isLoading, setLoading, getActivePrompt } = useAppState()
+  const { isLoading, setLoading, getActivePrompt, theme } = useAppState()
 
   // Memoize messages to prevent unnecessary re-renders
   const messages = useMemo(() => currentConversation?.messages || [], [currentConversation]);
@@ -294,13 +294,26 @@ function Home() {
     setEditingTitle('')
   }, [updateConversationTitle]);
 
+  // Theme classes mapping
+  const themeClasses = {
+    dark: 'bg-gray-900',
+    light: 'bg-white',
+    blue: 'bg-blue-900'
+  }
+
+  const textColorClasses = {
+    dark: 'text-white',
+    light: 'text-gray-900',
+    blue: 'text-white'
+  }
+
   return (
-    <div className="relative flex h-screen bg-gray-900">
+    <div className={`relative flex h-screen overflow-hidden ${themeClasses[theme]}`}>
       {/* Settings Button */}
       <div className="absolute z-50 top-5 right-5">
         <button
           onClick={() => setIsSettingsOpen(true)}
-          className="flex items-center justify-center w-10 h-10 text-white transition-opacity rounded-full bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-orange-500"
+          className="flex items-center justify-center w-10 h-10 text-white transition-opacity rounded-full bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black"
         >
           <Settings className="w-5 h-5" />
         </button>
@@ -322,7 +335,6 @@ function Home() {
 
       {/* Main Content */}
       <div className="flex flex-col flex-1">
-        <TopBanner />
         {error && (
           <p className="w-full max-w-3xl p-4 mx-auto font-bold text-orange-500">{error}</p>
         )}
@@ -331,9 +343,9 @@ function Home() {
             {/* Messages */}
             <div
               ref={messagesContainerRef}
-              className="flex-1 pb-24 overflow-y-auto messages-container"
+              className="flex-1 pb-32 overflow-y-auto messages-container"
             >
-              <div className="w-full max-w-3xl px-4 mx-auto">
+              <div className="w-full max-w-4xl px-6 mx-auto">
                 {[...messages, pendingMessage]
                   .filter((message): message is Message => message !== null)
                   .map((message) => (
